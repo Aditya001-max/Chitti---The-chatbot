@@ -1,34 +1,38 @@
 # Gemini Chatbot
 
-A minimal but polished full-stack chatbot powered by Google's Gemini API. Supports text conversation, PDF/TXT document upload, PNG/JPG image upload, multi-chat history, and one-click context reset.
+A full-stack chatbot which supports text conversation, PDF/TXT document upload, PNG/JPG image upload, multi-chat history, and one-click context reset.
 
 **Stack:** Node.js + Express (backend) · React + Vite (frontend) · Google Generative AI SDK
 
 State is held in memory only — no database, no auth, no sessions. Restart the server and you start fresh, exactly as the spec asks.
 
 ---
+---
 
+## Live Demo
 
-![Home](./images/home.png)
+ Deployed on Vercel:  
+https://chitti-the-chatbot.vercel.app
+
+---
+![Home](./screenshots/home.png)
 
 ## ✨ Features
 
-### Required (from the task spec)
-- 💬 Natural multi-turn chat with Gemini
-- 📄 Upload **PDF** or **TXT** documents and ask questions about them
-- 🖼️ Upload **PNG** or **JPG** images and ask questions about them
-- 🧠 Per-chat context — messages, uploaded document, and uploaded image are sent to Gemini together
-- ➕ **New Chat** button that fully resets context (history + document + image)
-- 🗂️ Multiple chats listed in the sidebar — switch or delete
-
-### Bonus features included
-- 🖼️ Inline preview of the uploaded image (with click-to-zoom lightbox)
-- ⏳ Loading indicators for uploads and bot responses (typing dots)
-- 🔍 Search across your chat list
-- ⚡ Quick prompt suggestions in the right panel
-- 📝 Light markdown rendering for Gemini's replies (bold, italic, lists, code blocks)
-- ⌨️ Enter to send, Shift+Enter for newline, auto-growing composer
-- 📱 Responsive layout (right panel hides under 1200px, sidebar hides under 800px)
+### Such as
+-  Natural multi-turn chat with Gemini
+-  Upload **PDF** or **TXT** documents and ask questions about them
+-  Upload **PNG** or **JPG** images and ask questions about them
+-  Per-chat context — messages, uploaded document, and uploaded image are sent to Gemini together
+-  **New Chat** button that fully resets context (history + document + image)
+-  Multiple chats listed in the sidebar — switch or delete
+-  Inline preview of the uploaded image (with click-to-zoom lightbox)
+-  Loading indicators for uploads and bot responses (typing dots)
+-  Search across your chat list
+-  Quick prompt suggestions in the right panel
+-  Light markdown rendering for Gemini's replies (bold, italic, lists, code blocks)
+-  Enter to send, Shift+Enter for newline, auto-growing composer
+-  Responsive layout (right panel hides under 1200px, sidebar hides under 800px)
 
 ---
 
@@ -65,7 +69,7 @@ Check your version with `node -v`.
 
 ---
 
-## 🚀 Setup & Running
+##  Setup & Running
 
 ### 1. Clone the repo
 
@@ -84,7 +88,7 @@ cd ../frontend && npm install
 cd ..
 ```
 
-Or use the convenience script from the root:
+Or
 
 ```bash
 npm run install:all
@@ -101,11 +105,9 @@ Open `backend/.env` and replace the placeholder:
 
 ```env
 GEMINI_API_KEY=your_actual_api_key_here
-GEMINI_MODEL=gemini-1.5-flash    # optional; this is the default
-PORT=5000                         # optional
+GEMINI_MODEL=gemini-1.5-flash    
+PORT=5000                         
 ```
-
-> The backend refuses to start if `GEMINI_API_KEY` is missing — that's intentional.
 
 ### 4. Run it
 
@@ -143,7 +145,7 @@ Open **http://localhost:5173** in your browser. The Vite dev server proxies all 
 
 ---
 
-## 📖 Example Usage
+##  Example Usage
 
 ### Example 1 — Document Q&A
 1. Click the 📄 button in the composer and upload `notes.pdf`.
@@ -163,7 +165,7 @@ Open **http://localhost:5173** in your browser. The Vite dev server proxies all 
 
 ---
 
-## 🔌 API Reference
+##  API Reference
 
 All endpoints are JSON unless noted.
 
@@ -182,7 +184,7 @@ All endpoints are JSON unless noted.
 
 ---
 
-## 🧠 How context works
+##  How context works
 
 When you send a message, the backend builds a Gemini request that includes:
 
@@ -197,27 +199,12 @@ When you click **New Chat**, a brand-new `chatId` is created on the backend and 
 
 ---
 
-## 🐛 Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `GEMINI_API_KEY is not set` | Create `backend/.env` with your key. Restart `npm start`. |
-| `Cannot reach backend` banner | Make sure the backend is running on port 5000. The frontend proxies `/api` to `localhost:5000` — check `frontend/vite.config.js` if you use a different port. |
-| PDF parsing fails | `pdf-parse` doesn't OCR scanned PDFs. Use a PDF with selectable text. |
-| `413 Payload too large` | The default upload limit is 10 MB. Bump `multer`'s `limits.fileSize` in `backend/server.js`. |
-| Want a different model | Set `GEMINI_MODEL=gemini-1.5-pro` (or another) in `backend/.env`. |
-| Want to clear all chats | Just restart the backend — state is in memory. |
-
----
-
-## 🚢 Deployment notes (optional)
+## 🚢 Deployment  (optional)
 
 The repo is structured so you can host the two halves separately:
 
-- **Frontend** → Netlify or Vercel. Set the build command to `npm run build` and the publish directory to `frontend/dist`. Configure a rewrite for `/api/*` to your backend's URL, or set a `VITE_API_BASE` env and update `App.jsx`'s `API` constant.
-- **Backend** → Render, Railway, Fly.io, or any Node host. Set `GEMINI_API_KEY` as an env var. The server listens on `process.env.PORT`.
-
-This wasn't part of the primary deliverable, so it's left as an optional follow-up.
+- **Frontend** →  Vercel. Set the build command to `npm run build` and the publish directory to `frontend/dist`. Configure a rewrite for `/api/*` to your backend's URL, or set a `VITE_API_BASE` env and update `App.jsx`'s `API` constant.
+- **Backend** → Railway, . Set `GEMINI_API_KEY` as an env var. The server listens on `process.env.PORT`.
 
 ---
 
