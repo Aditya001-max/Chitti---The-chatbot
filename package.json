@@ -1,0 +1,17 @@
+{
+  "name": "chitti",
+  "version": "1.0.0",
+  "description": "Chitti — a multi-provider AI chatbot (Gemini + Claude) with projects, knowledge files, and a clean UI.",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently --names \"BE,FE\" -c \"yellow,cyan\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm start --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "npm install --prefix backend && npm start --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

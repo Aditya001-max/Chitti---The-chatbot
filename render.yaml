@@ -1,0 +1,24 @@
+# Render Blueprint — drag this repo into Render and it'll auto-create the service.
+# Or use the Web Service "from repo" flow and Render will read this.
+services:
+  - type: web
+    name: chitti-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+    healthCheckPath: /api/health
