@@ -8,6 +8,9 @@ State is held in memory only — no database, no auth, no sessions. Restart the 
 
 ---
 
+
+![Home](./images/home.png)
+
 ## ✨ Features
 
 ### Required (from the task spec)
